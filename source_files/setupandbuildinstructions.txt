@@ -1,0 +1,91 @@
+Cross-platform Medical Image Viewer (Updated UI)
+
+This version supports Windows, macOS, and Linux platforms.
+
+================================================================================
+DEPENDENCIES INSTALLATION
+================================================================================
+
+LINUX (Ubuntu/Debian):
+    sudo apt install cmake qt6-base-dev libdcmtk-dev
+
+macOS (Homebrew):
+    brew install cmake qt6 dcmtk
+
+WINDOWS (vcpkg):
+    Step 1: Install Visual Studio 2022
+        - Download from https://visualstudio.microsoft.com/downloads/
+        - Install Visual Studio Community 2022 (free)
+        - Select "Desktop development with C++" workload
+        - Make sure to include MSVC v143 compiler tools
+
+    Step 2: Install Qt6
+        - Visit https://www.qt.io/download-qt-installer
+        - Download Qt Online Installer
+        - During installation select:
+          * Qt 6.x.x
+          * MSVC 2022 64-bit
+          * Qt Creator (optional)
+        - Install to default path C:\Qt
+
+    Step 3: Install CMake
+        - Visit https://cmake.org/download/
+        - Download Windows x64 Installer
+        - During installation select "Add CMake to system PATH"
+
+    Step 4: Install vcpkg and DCMTK
+        Open Developer Command Prompt for VS 2022 and run:
+
+        # Clone vcpkg repository
+        git clone https://github.com/Microsoft/vcpkg.git
+        cd vcpkg
+
+        # Bootstrap vcpkg
+        .\bootstrap-vcpkg.bat
+
+        # Integrate with Visual Studio (recommended)
+        .\vcpkg integrate install
+
+        # Install DCMTK (64-bit version)
+        .\vcpkg install dcmtk:x64-windows
+
+        # Verify installation
+        .\vcpkg list
+
+================================================================================
+BUILD INSTRUCTIONS
+================================================================================
+
+LINUX / macOS:
+    cd /path/to/MedicalImageViewer/LinuxVersionDicomViewer/updatedUI
+    mkdir build && cd build
+    cmake ..
+    cmake --build .
+    ./MedicalImageViewer
+
+WINDOWS (Easy Method):
+    cd /path/to/MedicalImageViewer/LinuxVersionDicomViewer/updatedUI
+    # Double-click build_windows.bat
+    # Or run in terminal:
+    build_windows.bat
+
+WINDOWS (Manual Method):
+    cd /path/to/MedicalImageViewer/LinuxVersionDicomViewer/updatedUI
+    mkdir build
+    cd build
+    cmake .. -G "Visual Studio 17 2022" -A x64 ^
+        -DCMAKE_PREFIX_PATH="C:\Qt\6.x.x\msvc2022_64" ^
+        -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
+    cmake --build . --config Release
+    Release\MedicalImageViewer.exe
+
+================================================================================
+NOTES
+================================================================================
+
+- Windows: Uses vcpkg for DCMTK, Visual Studio 2022 recommended
+- macOS: Uses Homebrew for DCMTK, Qt6 from Homebrew
+- Linux: Uses system packages (apt), Qt6 from system repositories
+- The build_windows.bat script automatically handles Qt/DCMTK DLL copying
+
+
